@@ -13,7 +13,7 @@ from app.gateways.signatures import razorpay_matches
 
 
 class RazorpayGateway(PaymentGateway):
-    """All the talk with Razorpay lives in this one class. A payment link: POST /v1/payment_links, JSON, basic auth."""
+    """All the talk with Razorpay lives in this one class."""
     name = "RAZORPAY"
 
     def __init__(self, settings: Settings):
@@ -36,6 +36,9 @@ class RazorpayGateway(PaymentGateway):
             "callback_url": self.callback_url,
             "callback_method": "get",
         }
+
+    async def close(self) -> None:
+        await self.http.aclose()
 
     async def call(self, method: str, path: str, **kwargs) -> dict:
         """Every call to Razorpay goes through here: the keys are checked, and every failure becomes one GatewayError."""
@@ -94,6 +97,3 @@ class RazorpayGateway(PaymentGateway):
         status = {"processed": RefundStatus.PROCESSED, "failed": RefundStatus.FAILED}.get(data["status"],
                                                                                          RefundStatus.PENDING)
         return GatewayRefund(data["id"], status)
-
-    async def close(self) -> None:
-        await self.http.aclose()
