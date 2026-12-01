@@ -1,30 +1,22 @@
-# The full files of Class 24: the fallback
+# The pieces of Class 24, in the order of the class
 
-In class you add only the new code, step by step, as the script shows. If a file does not run after a part,
-copy the whole file of that part from here and paste it over yours. Each file is as it is at the END of its part,
-with the typed boxes filled in.
+Each piece is a whole file. Open it, copy all of it, and paste it where the table says: over the old text of that file,
+or into a new file. Paste one piece, explain it, then go on. Small changes are typed: the script shows them.
+A line `# TYPE IN CLASS: ...` is a hole for a box that you type. The answers are in `given/typed/`.
 
-| Part | File here | Your file |
+| Part | Open this piece | Paste it into |
 |---|---|---|
-| 3 | `01-part3-app-gateways-razorpay.py` | `app/gateways/razorpay.py` |
-| 3 | `02-part3-app-services-payment_service.py` | `app/services/payment_service.py` |
-| 3 | `03-part3-app-routers-payments.py` | `app/routers/payments.py` |
-| 4 | `04-part4-app-services-reconciliation_job.py` | `app/services/reconciliation_job.py` |
-| 4 | `05-part4-app-main.py` | `app/main.py` |
-| 6 | `06-part6-app-gateways-base.py` | `app/gateways/base.py` |
-| 6 | `07-part6-app-gateways-registry.py` | `app/gateways/registry.py` |
-| 6 | `08-part6-app-gateways-razorpay.py` | `app/gateways/razorpay.py` |
-| 6 | `09-part6-app-services-payment_service.py` | `app/services/payment_service.py` |
-| 7 | `10-part7-app-gateways-stripe.py` | `app/gateways/stripe.py` |
-| 7 | `11-part7-app-main.py` | `app/main.py` |
-| 7 | `12-part7-app-routers-payments.py` | `app/routers/payments.py` |
-| 9 | `13-part9-app-gateways-signatures.py` | `app/gateways/signatures.py` |
-| 9 | `14-part9-app-gateways-base.py` | `app/gateways/base.py` |
-| 9 | `15-part9-app-gateways-razorpay.py` | `app/gateways/razorpay.py` |
-| 9 | `16-part9-app-gateways-stripe.py` | `app/gateways/stripe.py` |
-| 9 | `17-part9-app-routers-webhooks.py` | `app/routers/webhooks.py` |
-| 9 | `18-part9-app-services-payment_service.py` | `app/services/payment_service.py` |
-| 9 | `19-part9-app-main.py` | `app/main.py` |
-| 10 | `20-part10-app-gateways-base.py` | `app/gateways/base.py` |
-| 10 | `21-part10-app-services-refund_service.py` | `app/services/refund_service.py` |
-| 10 | `22-part10-app-routers-payments.py` | `app/routers/payments.py` |
+| 3 | `01-app-gateways-razorpay.py` | `app/gateways/razorpay.py` (over the old text, or a new file) |
+| 3 | `02-app-services-payment_service.py` | `app/services/payment_service.py` (over the old text, or a new file) |
+| 4 | `03-app-services-reconciliation_job.py` | `app/services/reconciliation_job.py` (over the old text, or a new file) |
+| 4 | `04-app-main.py` | `app/main.py` (over the old text, or a new file) |
+| 6 | `05-app-services-payment_service.py` | `app/services/payment_service.py` (over the old text, or a new file) |
+| 7 | `06-app-gateways-stripe.py` | `app/gateways/stripe.py` (over the old text, or a new file) |
+| 7 | `07-app-main.py` | `app/main.py` (over the old text, or a new file) |
+| 9 | `08-app-gateways-signatures.py` | `app/gateways/signatures.py` (over the old text, or a new file) |
+| 9 | `09-app-gateways-razorpay.py` | `app/gateways/razorpay.py` (over the old text, or a new file) |
+| 9 | `10-app-gateways-stripe.py` | `app/gateways/stripe.py` (over the old text, or a new file) |
+| 9 | `11-app-routers-webhooks.py` | `app/routers/webhooks.py` (over the old text, or a new file) |
+| 9 | `12-app-services-payment_service.py` | `app/services/payment_service.py` (over the old text, or a new file) |
+| 10 | `13-app-services-refund_service.py` | `app/services/refund_service.py` (over the old text, or a new file) |
+| 10 | `14-app-routers-payments.py` | `app/routers/payments.py` (over the old text, or a new file) |

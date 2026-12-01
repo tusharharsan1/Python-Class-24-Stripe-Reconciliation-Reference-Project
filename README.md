@@ -16,7 +16,7 @@ The ShopNest payment service, in FastAPI, now with **two gateways, Razorpay and 
 | `migrations/` | `0001` the payment table (last class), `0002` the new columns and tables of this class |
 | `tests/` | 167 tests |
 | `tools/` | `send_webhook.py` (plays a gateway and signs the call), and two pretend gateways used by the tests |
-| `given/` | what the class uses: `starter/` (copied before class), `new/` (the 5 new files, pasted whole in class), `pieces/` (the fallback: every changed file whole, as it is at the end of its part), `typed/` (the answers of the bigger typed boxes), `flawed/` (a webhook door full of bugs, for the homework) |
+| `given/` | what the class uses: `starter/` (copied before class), `pieces/` (the 14 files pasted in class), `typed/` (the answers of the typed boxes), `flawed/` (a webhook door full of bugs, for the homework) |
 
 ## The doors
 

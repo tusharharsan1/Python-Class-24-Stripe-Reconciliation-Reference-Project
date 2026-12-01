@@ -8,8 +8,7 @@ from app.gateways.base import GatewayError, GatewayLink, GatewayState, GatewaySt
 
 
 class RazorpayGateway:
-    """All the talk with Razorpay lives in this one class."""
-
+    """All the talk with Razorpay lives in this one class. A payment link: POST /v1/payment_links, JSON, basic auth."""
     def __init__(self, settings: Settings):
         self.http = httpx.AsyncClient(base_url=settings.razorpay_base_url,
                                       auth=(settings.razorpay_key_id, settings.razorpay_key_secret),
@@ -29,9 +28,6 @@ class RazorpayGateway:
             "callback_url": self.callback_url,
             "callback_method": "get",
         }
-
-    async def close(self) -> None:
-        await self.http.aclose()
 
     async def call(self, method: str, path: str, **kwargs) -> dict:
         """Every call to Razorpay goes through here: the keys are checked, and every failure becomes one GatewayError."""
@@ -68,3 +64,6 @@ class RazorpayGateway:
                 return GatewayStatus.CANCELLED
             case _:
                 return GatewayStatus.OPEN
+
+    async def close(self) -> None:
+        await self.http.aclose()

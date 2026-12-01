@@ -43,7 +43,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="ShopNest payment service", lifespan=lifespan)
 app.add_exception_handler(AppError, handle_app_error)
-app.add_exception_handler(StaleDataError, handle_changed_at_the_same_moment)  # two writers on one row: 409
+app.add_exception_handler(StaleDataError, handle_changed_at_the_same_moment)
 app.include_router(payments.router, prefix="/api/v1")
 app.include_router(webhooks.router)  # /webhooks/razorpay and /webhooks/stripe: called by the gateways, with no token
 

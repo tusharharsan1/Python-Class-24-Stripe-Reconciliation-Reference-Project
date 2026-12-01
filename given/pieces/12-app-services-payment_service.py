@@ -108,13 +108,7 @@ class PaymentService:
         log.info("Payment %s moved to %s", payment.id, payment.status)
         return True
 
-    async def handle_event(self, gateway: str, event: GatewayEvent, raw_body: bytes) -> EventOutcome:
-        if await self.events.seen(gateway, event.event_id):
-            return EventOutcome.SEEN_BEFORE
-        payment = await self.repo.by_gateway_and_reference(gateway, event.reference)
-        outcome = await self.sync_after(event, payment) if payment else self.unknown(gateway, event)
-        await self.events.remember(gateway, event, raw_body)
-        return outcome
+    # TYPE IN CLASS: async def handle_event(self, gateway, event, raw_body) goes here.
 
     async def sync_after(self, event: GatewayEvent, payment: Payment) -> EventOutcome:
         # Asks the gateway about the payment of an event. DONE when our payment moved, IGNORED when there was no news.
